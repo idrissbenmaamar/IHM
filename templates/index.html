@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solution CIEL - Application Client</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="top-bar">
+        <div class="project-title">Projet CIEL — Application Client</div>
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <div class="security-badge">
+                <span class="pulse-dot"></span> Canal Auto-Type Sécurisé
+            </div>
+            <button id="btn-logout" class="btn-logout hidden">Déconnexion</button>
+        </div>
+    </header>
+
+    <div id="login-screen" class="auth-container">
+        <div class="auth-box">
+            <h2>Authentification Requise</h2>
+            <p class="subtitle">Liaison chiffrée avec le conteneur KeePassXC automatique</p>
+            
+            <div class="input-group">
+                <label for="username">Identifiant Opérateur :</label>
+                <input type="text" id="username" placeholder="Ex: admin, rh, user" autocomplete="off">
+            </div>
+            
+            <div class="input-group">
+                <label for="password">Mot de passe clé :</label>
+                <input type="password" id="password" placeholder="••••••••">
+            </div>
+
+            <button id="btn-login" class="btn btn-blue" style="width: 100%; margin-top: 10px;">Se connecter</button>
+            <div id="login-error" class="error-text"></div>
+        </div>
+    </div>
+
+    <div id="main-application" class="app-container hidden">
+        <section class="crypto-box">
+            <h2>Panneau de Chiffrement Dynamique</h2>
+            <p class="subtitle">Glissez-déposez un document ou un flux drone à traiter</p>
+            
+            <div id="drop-zone" class="drop-zone">
+                <div class="drop-zone-icon">📁</div>
+                <p id="file-label">Cliquez ici pour charger le fichier de flux</p>
+            </div>
+
+            <div class="actions-group">
+                <button id="btn-chiffrer" class="btn btn-blue" disabled>Chiffrer</button>
+                <button id="btn-dechiffrer" class="btn btn-green" disabled>Déchiffrer</button>
+            </div>
+
+            <div id="user-feedback" class="feedback-box">Prêt pour traitement</div>
+        </section>
+
+        <section class="audit-console">
+            <h2>Console d'Audit Dynamique (Vue Root)</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Horodatage</th>
+                            <th>Sévérité</th>
+                            <th>Journal d'événement</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logs-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
